@@ -18,12 +18,13 @@ DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
 
 
 ALLOWED_HOSTS = [
-    "te-backend-uxgj.onrender.com",
-    "localhost",
-    "127.0.0.1",
-    '192.168.1.68',
+    host.strip()
+    for host in os.getenv(
+        "ALLOWED_HOSTS",
+        "localhost,127.0.0.1"
+    ).split(",")
+    if host.strip()
 ]
-
 
 
 
